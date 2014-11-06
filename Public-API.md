@@ -12,17 +12,57 @@ You do not need to be worried about the Token database base. If a user has no to
 
 ## 2: Code Modification
 
-The public API has made it simpler to send the data over from your own app to the server. However, before you can send in any data, you will need to get your user authenticated. Here is JQuery version of the authentication code:
+The public API has made it simpler to send the data over from your own app to the server. As long as there are correct username and password attached to a POST request, you can send in the data into the server. However, this is insecure. Attaching username and password to every request is somewhat risky. In fact, we want to minimize the times that we need to attach username and password into our data.
+
+The public API has an alternative security system: Token. To use the token, you must make a GET request to the server with a correct username and password. If everything is good, the server will send back a token. You should store this token in your app for a temporary basis. This is a JQuery code on how to get a token:
 
     $.ajax({
         async: false,
         data:'get=token',
+        
+        // Server's URL
         url:"http://127.0.0.1:8000/api/",
-        headers: {'Authorization': 'Basic ' + btoa(username +':'+ password)},
+    
+        // User's credentials
+        headers: {'Authorization': 'Basic ' + btoa(username + ':' + password)},
+
+        // Store the token upon success
         success:function(data) { 
-                    window.token=data['token'];
+            window.token=data['token'];
         },
+
+        // Deal with failure
         error:function(jqXHR) {
+            alert(jqXHR.responseText);
+        }
+    });
+
+When you have your token, then you can send a datum like this:
+
+    $.ajax({
+        // Your server's URL
+        url:"http://127.0.0.1:8000/api/",
+        
+        // Required! If you do not have these part, the API will fail.
+        type:"POST",
+        contentType:"application/json",
+
+        // This is where you put the token in
+        headers: {'Authorization': 'Token ' + window.token},
+
+        // The server accepts JSON, so combine all information as a JSON and stringify it.
+        data: JSON.stringify({
+            'datum':'DATA',        // This is your data
+            'study':'exp_1',       // The name of the study 
+            'timestamp': 'now'}),  // Optional. Use 'now' or omit it to use the server's receival time.
+        
+        // Show a message when the operation is successful
+        success: function(jqXHR) { 
+            alert("You have sent over the data successfully!");
+        },
+                
+        // Display the error message.
+        error: function(jqXHR) {
             alert(jqXHR.responseText);
         }
     });
