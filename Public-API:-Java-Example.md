@@ -1,4 +1,4 @@
-Here is the Java version of the code. It is a code for a shell/DOS program that would allow you to send a data to a Tangra server. This code will need to be modified before you can use it for your application. Additionally, org.json.jar is required.
+Here is the Java version of the code. It is a code for a shell/DOS program that would allow you to send a data to a Tangra server. This code will need to be modified before you can use it for your application. It would not work right out of the batch. Additionally, org.json.jar is required.
 
 
     package boundless;
@@ -42,7 +42,7 @@ Here is the Java version of the code. It is a code for a shell/DOS program that 
             System.out.println("Type in the data:");
             data = s.next();
 
-            postData("http://127.0.0.1:8000", testToken, 1, data);
+            postData("http://127.0.0.1:8000", testToken, "test_study", data);
         }
 
         public static String getToken(String url, String username, String password) {
@@ -83,7 +83,7 @@ Here is the Java version of the code. It is a code for a shell/DOS program that 
             }
         }
 
-        public static boolean postData(String url, String token, int userStage, String Data) {
+        public static boolean postData(String url, String token, String study, String Data) {
 
             boolean success = false;
 
@@ -91,7 +91,7 @@ Here is the Java version of the code. It is a code for a shell/DOS program that 
                 URL u = new URL(url + "/api/");
                 HttpURLConnection con = (HttpURLConnection)u.openConnection();
 
-                JSONObject obj = new JSONObject("{ 'user_stage': " + Integer.toString(userStage) + ",       'datum':'" + Data + "', 'timestamp': 'now' }");
+                JSONObject obj = new JSONObject("{ 'study': '" + study + "',       'datum':'" + Data + "', 'timestamp': 'now' }");
 
                 con.setRequestMethod("POST");
 
