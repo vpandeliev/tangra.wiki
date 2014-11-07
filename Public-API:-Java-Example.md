@@ -1,3 +1,6 @@
+Here is the Java version of the code. It is a code for a shell/DOS program that would allow you to send a data to a Tangra server. This code will need to be modified before you can use it for your application. Additionally, org.json.jar is required.
+
+
     package boundless;
 
     import org.json.JSONObject;
@@ -35,7 +38,6 @@
 
             testToken = getToken("http://127.0.0.1:8000", testUsername, testPassword);
             System.out.println("Your token: " + testToken);
-
 
             System.out.println("Type in the data:");
             data = s.next();
