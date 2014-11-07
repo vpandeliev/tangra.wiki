@@ -8,7 +8,7 @@ This section is meant to get started as soon as possible from your app.
 
 Before you can use the public API, you will need to make sure that Tangra server has been set up. You will need to make sure that you have your URL for your server. Additionally, you will also need to set up your experiments, users, stages, and etc.
 
-You do not need to be worried about the Token database base. If a user has no token when trying to obtain one, it will auto-generated.
+You do not need to be worried about the Token database base. If a user has no token when trying to obtain one, it will be auto-generated.
 
 ## 2: Code Modification
 
@@ -67,7 +67,7 @@ When you have your token, then you can send a datum with the token attached to i
         }
     });
 
-Note that you can also send data by using
+The Wiki also has an example written in Java.
 
 ## 3: Exception Handling
 
