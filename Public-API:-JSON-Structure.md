@@ -42,7 +42,7 @@ Afterward, you stringify the JSON and then send it into the server along with th
 - **contentType:** "application/json"
 - **headers:** You must put "Authentication" in the header. In this case, the format is as following:
 
-    "Authentication" : "Token " + token
+    { "Authentication" : "Token " + token }
 
 - **data:** Put the stringified JSON here.
 
