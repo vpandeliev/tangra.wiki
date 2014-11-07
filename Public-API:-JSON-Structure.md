@@ -9,7 +9,9 @@ Currently, you can only use GET method to obtain a token for a user. To send a r
 - data: "get=token"
 - type: GET
 - url: Your server's URL
-- headers: You must include "Authorization" as one of the header. The header's content would be a string that represents the credential in this format: "BASIC " + btoa(username + ":" + password). btoa is an encryption function; you must consult your programming language's documentations to get the correct counterpart. So if your username is "JohnSmith" and your password is "swordfish", your headers must include this information:
+- headers: You must include "Authorization" as one of the header. 
+
+    The header's content would be a string that represents the credential in this format: "BASIC " + btoa(username + ":" + password). btoa is an encryption function; you must consult your programming language's documentations to get the correct counterpart. So if your username is "JohnSmith" and your password is "swordfish", your headers must include this information:
 
     {"Authorization" : "BASIC " + btoa("JohnSmith:swordfish")}
 
@@ -29,7 +31,9 @@ POST operation in this program is to write a datum on the Tangra server. To do s
 
 - datum: The datum itself as a string.
 - study: The name of the study. Use api_name of the study.
-- date: This one is optional. If omitted or 'now' is used, then the time when the datum arrives at the server will be used to write the datum into the server itself. Otherwise, if you want to use a specific date, you must format it in this way: "YYYY-MM-DD HH:MM:SS". The server will reject any badly formatted date.
+- date: This one is optional. 
+
+    If omitted or 'now' is used, then the time when the datum arrives at the server will be used to write the datum into the server itself. Otherwise, if you want to use a specific date, you must format it in this way: "YYYY-MM-DD HH:MM:SS". The server will reject any badly formatted date.
 
 Afterward, you stringify the JSON and then send it into the server along with these information in the request:
 
