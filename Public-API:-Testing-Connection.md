@@ -1,0 +1,11 @@
+One you have set up your server, you obviously will want to test it to see whether it works or not. To make your life easier, Tangra includes a small tool that would help you to test the API. However, before using the tool, you must set up a fake study with at least one fake user along with a fake group and a fake user stage. We need to do this because the public API testing tool will generate new data on the server. This is done for security purpose.
+
+To test whether your Tangra set up works with the public API or not, you must launch test.html which is hidden in tangra/public_api/test/index.html. Then you will need to complete Step 1 by filling out the credentials. Use the credentials for the fake study and the fake user. Once you are done, click Verify. If you are successful, you will get a confirmation message. If you fail, a failure message appears and you will have to re-enter the credentials.
+
+The first step should be simple enough. However, there is one caveat: the Server's API URL. Tangra is really picky about URL. If you fail to fill in a tiny bit (such as forgetting / in the end), your credentials won't be verified.
+
+Once you pass the first step, you are now in the second step where you can send any arbitrary data to the server. Simply type anything you like and click Send. You can repeat this step over and over again. Once you think you have done enough, you will need to see whether the new data actually materialize in Tangra or not. To check the data, you must be an admin and go into the admin site. There, you will need to locate the Data table. If you are successful, the recently sent data will be on the top of the list. Delete all of the data sent from the testing tool before using the server in real setting.
+
+The second step has a caveat. If you put in a wrong study name in the first step, the second step will fail. The verification in the first step does not verify the study name at all.
+
+If you want to restart from the beginning, click Change Credential. The tool will go back in the first step so you can change information such as server's name, username and etc.
