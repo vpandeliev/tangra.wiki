@@ -1,3 +1,5 @@
+# OUTDATED
+
 Tangra has a public API which allows third party applications to send in information to a server. The API is geared toward advanced users, so some of the stuffs may sound some complicated.
 
 # Quick Start
