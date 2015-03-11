@@ -43,9 +43,9 @@ Afterward, send a POST request with the following information:
 - **data:** The string generated stringifying the JSON object.
 - **url:** Your server's URL
 - **contentType:** "application/json"
-- **headers:** You must put "Authentication" in the header. In this case, the format is as following:
+- **headers:** You must put "Authorization" in the header. In this case, the format is as following:
 
-    { "Authentication" : "Token " + token }
+    { "Authorization" : "Token " + token }
 
 token is the token is the token that you have obtained or included in the app earlier.
 
@@ -53,6 +53,6 @@ Note that you can also substitute the Token authentication system here by using 
 
 ## Receiving
 
-Once you have sent the request, you will receive a HTTP code and a JSON. If you are successful, the server will send HTTP 201 to you. So check for HTTP 201 code to see whether the datum is put into the server or not. Otherwise, you will get HTTP 400 series code.
+Once you have sent the request, you will receive a HTTP code and a JSON. If you are successful, the server will send HTTP 201 to you. Otherwise, you will get HTTP 400 series messages.
 
 The JSON contains a field named "detail." The content of "detail" is "success" if the operation is successful. Otherwise, you will see an error message there. Please note that the message is geared toward advanced users, and it may not be in your best interest to show it to the user.
