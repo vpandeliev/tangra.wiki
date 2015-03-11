@@ -1,53 +1,58 @@
-It's no secret that the public API uses JSON as a mean to send and receive data via AJAX. Although the public API is not very picky, there are still certain structures that you will need to get right. The API will also use JSON to communicate back to you as well. So this document provides you with the correct structures on how to deal with things.
+Tangra allows outside apps to be hooked up with the server itself via the use of the public API. This will allow a user's data on the app to be transmitted to Tangra. Before hooking up your apps though, you should be aware of certain things.
 
-# GET with AJAX and JSON
+Firstly, you should use https instead of http. By using http, you are allowing the connection to be easily intercepted.
 
-## Sending
+Secondly, Tangra server will accept two methods of authentication: Basic and Token. Token is highly recommended over Basic because it is much more secure. For Basic Authentication, your users' credential can easily be intercepted and decrypted. However, there might be cases where you cannot simply embed the token into your app. In these cases, you still want to minimize the use of Basic Authentication. To do so, you may use Basic Authentication once to request a Token from the server and then store the token and use it for later communications.
 
-Currently, you can only use GET method to obtain a token for a user. To send a request for a token, you must have the following setting:
+If you need to request for a token, you must first send a request in the following format. (If you do not need to request for one, please skip to **Sending Data** section.)
+
+# Obtaining a Token
+
+## Requesting for a token
+
+To get a token for a future use, you must put a code in your app that send a GET of the following format to Tangra:
 
 - **data:** "get=token"
-- **type:** GET
 - **url:** Your server's URL
-- **headers:** You must include "Authorization" as one of the header. 
 
-    The header's content would be a string that represents the credential in this format: "BASIC " + btoa(username + ":" + password). btoa is an encryption function; you must consult your programming language's documentations to get the correct counterpart. So if your username is "JohnSmith" and your password is "swordfish", your headers must include this information:
+The request is using Basic Authorization, so you must also include authorization information as well. Each programming language will have its own way of including information, so please read up specific documentation on how to do so. Regardless of programming language though, your headers will have the following format:
 
-    {"Authorization" : "BASIC " + btoa("JohnSmith:swordfish")}
+- **headers:** {** Authorization:** "BASIC " + btoa(username + ":" + password)}
 
-## Receiving
+btoa() here is a Base64 encryption function. username is the username of the user and password is the user's password.
 
-Regardless whether you are successful or not, the server will send back information to you. If you are successful, you will get HTTP 200 or HTTP201. (HTTP 200 will be issued if the user already has a token on the server. HTTP 201 is for newly minted token.) Along with the HTTP code, you will also receive a JSON. The most important member is "token" which is where the token is handed to you.
+## Receiving Token
 
-In the case of failure, you will get HTTP 400 BAD REQUEST. The message may vary. In this case, you will **not** get a "token" in the data. The message is meant for the programmer, so it may not be the best idea to directly display it to the users.
+Once you have sent a request to the server, it will send back information to you. If you are successful, you will get HTTP 200 or HTTP201 (HTTP 200 will be issued if the user already has a token on the server. HTTP 201 is for newly minted token.). Along with the HTTP code, you will also receive a JSON. Inside the JSON, there should be a field named "token." The data inside the field is the token that can be used for later communication, so extract it and stores it somewhere. It is highly recommended to store the token as a temporary value.
 
-So the best strategy for dealing with GET receiving data is to check for the token. Then, check the HTTP code and the message.
+In the case of failure, you will get HTTP 400 BAD REQUEST and a JSON file which includes a field named "detail". The field can point you to where the error may occur. You will **not** get a field named "token." The JSON file is only useful for error diagnosis.
 
-# POST with AJAX and JSON
+# Sending Data
 
 ## Sending
 
-POST operation in this program is to write a datum on the Tangra server. To do so, you must first wrap the datum inside a JSON object. The JSON would have this structure:
+First make a string created by stringifying a JSON object with the following format:
 
 - **datum:** The datum itself as a string.
 - **study:** The name of the study. Use api_name of the study.
-- **date:** This one is optional. 
+- **stage:** The stage of the study. Use url of the stage.
+- **date:** The date and time when the datum is sent. It must be formatted as "YYYY-MM-DD HH:MM:SS" or simply use "now" as the value. This field is also optional. If you use "now" or omit the field, the server will use its own current time as the timestamp for the data. Poorly formatted date will cause the server to reject the data.
 
-    If omitted or 'now' is used, then the time when the datum arrives at the server will be used to write the datum into the server itself. Otherwise, if you want to use a specific date, you must format it in this way: "YYYY-MM-DD HH:MM:SS". The server will reject any badly formatted date.
+Afterward, send a POST request with the following information:
 
-Afterward, you stringify the JSON and then send it into the server along with these information in the request:
-
+- **data:** The string generated stringifying the JSON object.
 - **url:** Your server's URL
-- **type:** POST
 - **contentType:** "application/json"
 - **headers:** You must put "Authentication" in the header. In this case, the format is as following:
 
     { "Authentication" : "Token " + token }
 
-- **data:** Put the stringified JSON here.
+token is the token is the token that you have obtained or included in the app earlier.
+
+Note that you can also substitute the Token authentication system here by using the Basic Authentication. But this approach should be avoided due to security concerns.
 
 ## Receiving
 
-If you are successful, the server will send HTTP 201 to you. So check for HTTP 201 code to see whether the datum is put into the server or not. Otherwise, you will get HTTP 400 series code.
+Once you have sent the request, you will receive a HTTP code and a JSON. If you are successful, the server will send HTTP 201 to you. So check for HTTP 201 code to see whether the datum is put into the server or not. Otherwise, you will get HTTP 400 series code.
 
-Regardless of circumstance, you will get a JSON with a member named "detail." The content of "detail" is "success" if the operation is successful. Otherwise, you will see an error message there. Please note that the message is geared toward advanced users, and it may not be in your best interest to show it to the user.
+The JSON contains a field named "detail." The content of "detail" is "success" if the operation is successful. Otherwise, you will see an error message there. Please note that the message is geared toward advanced users, and it may not be in your best interest to show it to the user.
