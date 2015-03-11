@@ -17,7 +17,7 @@ To get a token for a future use, you must put a code in your app that send a GET
 
 The request is using Basic Authorization, so you must also include authorization information as well. Each programming language will have its own way of including information, so please read up specific documentation on how to do so. Regardless of programming language though, your headers will have the following format:
 
-- **headers:** {** Authorization:** "BASIC " + btoa(username + ":" + password)}
+- **headers:** {"Authorization" : "BASIC " + btoa(username + ":" + password)}
 
 btoa() here is a Base64 encryption function. username is the username of the user and password is the user's password.
 
