@@ -1,3 +1,5 @@
+# OUTDATED!
+
 Here is the Java version of the code. It is a code for a shell/DOS program that would allow you to send a data to a Tangra server. This code will need to be modified before you can use it for your application. It would not work right out of the batch. Additionally, org.json.jar is required.
 
 
