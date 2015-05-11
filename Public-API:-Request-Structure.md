@@ -21,6 +21,22 @@ The request is using Basic Authorization, so you must also include authorization
 
 btoa() here is a Base64 encryption function. username is the username of the user and password is the user's password.
 
+Here is an example code of how to obtain a token in jQuery:
+
+    $.ajax({
+      async: false,
+      data:'get=token',
+      url: server_api,
+      headers: {'Authorization': 'Basic ' + btoa(username +':'+ password)},
+      success:function(data) { 
+        window.token=data['token'];
+        alert("Successful!");
+      },
+      error:function(jqXHR) {
+        alert("Failure! Please check the message below:\n" + jqXHR.responseText);
+      }
+    });
+
 ## Receiving Token
 
 Once you have sent a request to the server, it will send back information to you. If you are successful, you will get HTTP 200 or HTTP201 (HTTP 200 will be issued if the user already has a token on the server. HTTP 201 is for newly minted token.). Along with the HTTP code, you will also receive a JSON. Inside the JSON, there should be a field named "token." The data inside the field is the token that can be used for later communication, so extract it and stores it somewhere. It is highly recommended to store the token as a temporary value.
