@@ -51,6 +51,32 @@ token is the token is the token that you have obtained or included in the app ea
 
 Note that you can also substitute the Token authentication system here by using the Basic Authentication. But this approach should be avoided due to security concerns.
 
+Here is an example of how you send a datum into the server:
+
+    $.ajax({
+            async:true,
+
+            // Sever URL
+            url:"http://127.0.0.1:8000/api/",
+
+            // Required! If you do not have these part, the API will fail.
+            type:"POST",
+            contentType:"application/json",
+
+            // Your token
+            headers: {'Authorization': 'Token ' + '{{ token }}'},         
+            
+            data: JSON.stringify({ "datum":{"x":mouseX, "y":mouseY},
+                                   "study":"demo",
+                                   "stage":"js_game",
+                                   "timestamp":"now"}),
+                
+            // Display the error message if failed.
+            error: function(jqXHR) {
+                alert(jqXHR.responseText);
+            },
+        });
+
 ## Receiving
 
 Once you have sent the request, you will receive a HTTP code and a JSON. If you are successful, the server will send HTTP 201 to you. Otherwise, you will get HTTP 400 series messages.
